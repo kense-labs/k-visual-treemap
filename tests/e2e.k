@@ -11,5 +11,8 @@ fn main() {
 
     let tall = visual_treemap::split_rects(40, 100, 1, 1);
     assert(tall.ok && !tall.vertical_cut && tall.a_h == 50 && tall.b_h == 50);
+    assert(visual_treemap::treemap_diagnostic(0) == "ok");
+    assert(visual_treemap::treemap_diagnostic(1) == "invalid_treemap_rect_or_weights");
+    assert(visual_treemap::treemap_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
