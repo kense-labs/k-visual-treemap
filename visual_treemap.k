@@ -1,7 +1,7 @@
 namespace visual_treemap;
 
 import std;
-import .internal.core;
+import .internal.visual_treemap_core;
 
 struct SplitPair {
     ok:           bool = false,
@@ -25,9 +25,9 @@ fn split_rects(w: i64, h: i64, wa: i64, wb: i64) -> SplitPair {
     }
     let wsum = wa + wb;
     if w >= h {
-        let aw = core::split_len(w, wa, wsum);
+        let aw = visual_treemap_core::split_len(w, wa, wsum);
         return SplitPair { ok: true, rc: 0, vertical_cut: true, a_w: aw, a_h: h, b_w: w - aw, b_h: h };
     }
-    let ah = core::split_len(h, wa, wsum);
+    let ah = visual_treemap_core::split_len(h, wa, wsum);
     return SplitPair { ok: true, rc: 0, vertical_cut: false, a_w: w, a_h: ah, b_w: w, b_h: h - ah };
 }
