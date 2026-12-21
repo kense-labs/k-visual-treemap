@@ -13,13 +13,13 @@ struct SplitPair {
     b_h:          i64  = 0,
 }
 
-fn treemap_diagnostic(rc: i64) -> const u8[:] {
+inline fn treemap_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_treemap_rect_or_weights"; }
     return "unknown_error";
 }
 
-fn split_rects(w: i64, h: i64, wa: i64, wb: i64) -> SplitPair {
+inline fn split_rects(w: i64, h: i64, wa: i64, wb: i64) -> SplitPair {
     if w <= 0 || h <= 0 || wa <= 0 || wb <= 0 {
         return SplitPair { ok: false, rc: 1, .. };
     }
